@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🎮 Tangkap Bola!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            overflow: hidden;
+            background: #0a0a2e;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            touch-action: none;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        /* ===== MENU SCREEN ===== */
+        #menuScreen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 50%, #2a1a3e 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .menu-title {
+            font-size: 3em;
+            color: #fff;
+            text-shadow: 0 0 20px #ff6b6b, 0 0 40px #ff6b6b;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        .menu-subtitle {
+            font-size: 1.2em;
+            color: #aaa;
+            margin-bottom: 40px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .menu-btn {
+            padding: 15px 50px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-play {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e53);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255,107,107,0.4);
+        }
+
+        .btn-play:hover, .btn-play:active {
+            transform: scale(1.1);
+            box-shadow: 0 5px 30px rgba(255,107,107,0.6);
+        }
+
+        .btn-mode {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: white;
+            box-shadow: 0 5px 20px rgba(79,172,254,0.4);
+            font-size: 1em;
+            padding: 12px 35px;
+        }
+
+        .btn-mode:hover, .btn-mode:active {
+            transform: scale(1.1);
+        }
+
+        .high-score-display {
+            color: #ffd700;
+            font-size: 1.1em;
+            margin-top: 30px;
+            text-shadow: 0 0 10px rgba(255,215,0,0.5);
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mode-selector .menu-btn {
+            padding: 10px 20px;
+            font-size: 0.9em;
+        }
+
+        .mode-active {
+            border: 3px solid #fff !important;
+            transform: scale(1.05);
+        }
+
+        .btn-easy {
+            background: linear-gradient(45deg, #56ab2f, #a8e063);
+            color: white;
+        }
+
+        .btn-hard {
+            background: linear-gradient(45deg, #cb2d3e, #ef473a);
+            color: white;
+        }
+
+        /* ===== GAME UI ===== */
+        #gameUI {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            padding: 10px 
